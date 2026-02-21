@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+</head>
+<body><head>
+    <title>Student Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+
+
+<h2>Student Management System</h2>
+
+<form method="POST" action="/add">
+    Name: <input type="text" name="name" required><br><br>
+    Roll: <input type="text" name="roll" required><br><br>
+    Department: <input type="text" name="dept" required><br><br>
+    Marks: <input type="number" name="marks" required><br><br>
+    <button type="submit">Add Student</button>
+</form>
+
+<hr>
+
+<h3>Student List</h3>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Roll</th>
+        <th>Department</th>
+        <th>Marks</th>
+        <th>Action</th>
+        <th>Edit</th>
+    </tr>
+
+    {% for s in students %}
+<tr>
+    <td>{{ s[0] }}</td>
+    <td>{{ s[1] }}</td>
+    <td>{{ s[2] }}</td>
+    <td>{{ s[3] }}</td>
+    <td>{{ s[4] }}</td>
+   <td>
+    <a href="/delete/{{ s[0] }}">
+        <button style="background:red;color:white;">Delete</button>
+    </a>
+</td>
+
+<td>
+    <a href="/edit/{{ s[0] }}">
+        <button style="background:blue;color:white;">Edit</button>
+    </a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
